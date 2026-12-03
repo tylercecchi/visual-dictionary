@@ -42,7 +42,7 @@ per-screen improvisations. Controls are where a product's [[shape-language]],
 
 **System coherence**
 - **one control DNA** — shared height rhythm, radius ([[shape-language]] with the nested-radius law), focus-ring token, and transition timing across every control; a new control should look *inevitable* next to the others
-- **beyond sliders** — knobs, XY pads and scrubbed numbers: behavior in [[continuous-controls]]; suggested values in [[generative-suggestion-language]]
+- **beyond sliders** — knobs, XY pads and scrubbed numbers: look in [[instrument-controls]], behavior in [[continuous-controls]]; suggested values in [[generative-suggestion-language]]
 
 ## Techniques
 

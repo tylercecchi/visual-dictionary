@@ -181,6 +181,7 @@ Component families and interaction surfaces: contracts, registers, and the small
 - [Command Palette](entries/command-palette.md) — ⌘K; keyboard-first, query-driven action surface
 - [Coach Marks / Onboarding Overlay](entries/coach-marks.md) — spotlight cutouts, tours; the teaching surface
 - [Media Player Chrome](entries/media-chrome.md) — controls over media; auto-hide, scrubbers, mini-players
+- [Instrument Controls](entries/instrument-controls.md) — the look of knobs, faders, meters, XY pads, waveforms, piano rolls and LCD readouts
 
 ## Behavior
 Interaction patterns — what a mechanism does, when to use it, when not. Each has a visible face elsewhere (the undo window is a toast; drop feedback is elevation plus highlight). Physics and hover feel live under Motion ([interaction-feel](entries/interaction-feel.md), [hover-response](entries/hover-response.md)). Cited reference: `REFERENCES.md`.
@@ -218,6 +219,7 @@ their own costume; strip to the deck system when only structure is wanted.
 - [Instructional Manual](entries/instructional-manual.md) — one-action steps, arrow vocabulary, warning ladder
 - [Recipe Editorial](entries/recipe-editorial.md) — the two-zone contract, scaling, cook mode
 - [80s Editorial (Style-Magazine Era)](entries/eighties-editorial.md) — The Face / i-D era: bold sans, rotated and stacked type, photo-type collision
+- [Type Specimen](entries/type-specimen.md) — a typeface as the content: weight ladders, glyph showings, live testers, axis controls
 
 ## Wardrobe
 Aesthetic registers: preset dial bundles over the foundations. Any structure
@@ -267,6 +269,7 @@ calibration references.
 - [Fluid Native (Physical Motion Register)](entries/fluid-native.md) — iOS-feel motion: springs that keep your throw, rubber-band edges, pills that morph
 - [Award Site (Agency Showcase Register)](entries/award-site.md) — Awwwards-style: preloader, giant type, smooth scroll, cursor follower, WebGL hero
 - [Tactile Toy (Object-Play Controls)](entries/tactile-toy.md) — controls as physical toys: dials, coins, tickets, receipts you crumple; playful and precise
+- [Creative Pro Tool](entries/creative-pro-tool.md) — DAW, video and 3D software look: quiet neutral chrome, the work as the loudest thing
 
 ## Layout
 Fronted by `LAYOUT.md` (the seven-variable matrix, coordinate table, tension table).

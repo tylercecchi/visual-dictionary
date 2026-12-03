@@ -170,6 +170,7 @@ bending either pick. Absent from this table = no known pressure.
 | [[luxury-minimal]] | one image and idea per view; fights dense [[dashboard-tiles]], [[faceted-browse]] filter walls and [[table-design]] | [[spacing-density]], [[product-detail]] |
 | [[kidcore]] | scatter and clutter compete with dense content; give reading zones calm, keep chaos at the edges | [[visual-hierarchy]], [[collage-scatter]] |
 | [[historical-ornate]] / [[art-nouveau]] | ornament consumes the whitespace dense layouts need | ornament budget dial |
+| [[creative-pro-tool]] | wants stages, lanes and inspectors; fights [[card]] grids, heroes and marketing spacing; on mobile it needs a different product | [[workspace-modes]], [[spacing-density]] |
 | [[bauhaus-swiss]] | demands a visible grid; fights `scattered` placement | [[grid-systems]] |
 | [[skeuomorphism]] | object-realism needs room per control; fights `dense` forms | [[control-language]] density |
 

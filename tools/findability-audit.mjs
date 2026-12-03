@@ -15,6 +15,17 @@ const entries = readdirSync(join(ROOT, "entries"))
 
 export const CASES = [
   // job phrasings
+  ["show off a font's weights and forms", ["type-specimen"]],
+  ["font specimen", ["type-specimen"]],
+  ["type tester with axis sliders", ["type-specimen"]],
+  ["music production app", ["creative-pro-tool"]],
+  ["looks like a daw", ["creative-pro-tool"]],
+  ["video editor", ["creative-pro-tool"]],
+  ["synth knobs with tick marks", ["instrument-controls"]],
+  ["piano roll", ["instrument-controls"]],
+  ["level meter for each track", ["instrument-controls"]],
+  ["waveform display", ["instrument-controls"]],
+  ["rotary knob", ["continuous-controls"]],
   ["follow a route while walking without reading", ["wayfinding-signage"]],
   ["see what each agent is waiting on", ["process-graph"]],
   ["rewind the project to an earlier moment", ["time-travel-history"]],
