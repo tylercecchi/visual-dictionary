@@ -35,6 +35,11 @@ const r4b = await call("get_entry", { name: "frosted-glas" });
 expect(r4b.includes("Nearest"), "get_entry should suggest nearest names");
 console.log("get_entry: ok");
 
+const rw = await call("resolve", { query: "let a nurse hand over a ward at shift change" });
+expect(rw.includes("WEAK MATCH"), "resolve should flag a gap as weak\n" + rw);
+expect(!(await call("resolve", { query: "frosted glass" })).includes("WEAK MATCH"), "frosted glass should not be weak");
+console.log("resolve: weak match flagged");
+
 const r5 = await call("browse", {});
 expect(r5.includes("Editorial cluster"), "INDEX missing");
 const r5b = await call("browse", { category: "wardrobe" });
@@ -47,7 +52,11 @@ const r6 = await call("compose", { structure: "recipe-editorial", wardrobe: "his
 expect(r6.includes("# STRUCTURE") && r6.includes("# WARDROBE") && r6.includes("Structural pressure"), "compose named wardrobe failed\n" + r6.slice(0, 400));
 const r6b = await call("compose", { structure: "centered-stack", wardrobe: "frosted-glass, typographic-voice" });
 expect(r6b.includes("custom dial sheet") && r6b.includes("Not yet set"), "compose custom wardrobe failed");
-console.log("compose: named + custom ok");
+for (const wardrobe of ["generic-ai-look", "frosted-glass, generic-ai-look"]) {
+  const r = await call("compose", { structure: "centered-stack", wardrobe });
+  expect(r.startsWith("Refused:") && !r.includes("# WARDROBE"), `compose should refuse '${wardrobe}'`);
+}
+console.log("compose: named + custom + anti-wardrobe refusal ok");
 
 const r7 = await call("libraries_for", { entry: "ai-orb" });
 expect(r7.includes("Libraries.dev") || r7.includes("thinking-orbs"), "libraries_for('ai-orb') should find the registry rows\n" + r7);

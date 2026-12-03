@@ -47,7 +47,8 @@ Visually rich item-objects (photos, cards, clippings) that *survive partial
 occlusion* and carry no required order — the browse contract is absolute.
 Needs a curated count (5-15 in a hero; more becomes texture); each item
 earns its place compositionally. Text content beyond labels/captions
-doesn't scatter — it anchors.
+doesn't scatter — it anchors. In an editor, scattered peers compete with
+the user's own hero object: scatter the gallery, not the editing stage.
 
 ## Collapse behavior
 

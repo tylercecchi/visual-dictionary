@@ -46,6 +46,7 @@ layout variable matrix that fronts the layout category.
 
 ## Surface & material
 - [Frosted Glass](entries/frosted-glass.md) — backdrop blur panels; glassmorphism
+- [Fluted / Reeded Glass](entries/fluted-glass.md) — ribbed glass that slices the view behind into repeated vertical strips
 - [Film Grain / Noise Texture](entries/film-grain.md) — analog grit over surfaces and gradients
 - [Iridescence / Holographic](entries/iridescence.md) — angle-shifting rainbow; oil slick, holo foil
 - [Specular / Metallic](entries/specular-metallic.md) — reflection, chrome, gloss vs matte
@@ -180,6 +181,7 @@ Component families and interaction surfaces: contracts, registers, and the small
 - [Command Palette](entries/command-palette.md) — ⌘K; keyboard-first, query-driven action surface
 - [Coach Marks / Onboarding Overlay](entries/coach-marks.md) — spotlight cutouts, tours; the teaching surface
 - [Media Player Chrome](entries/media-chrome.md) — controls over media; auto-hide, scrubbers, mini-players
+- [Instrument Controls](entries/instrument-controls.md) — the look of knobs, faders, meters, XY pads, waveforms, piano rolls and LCD readouts
 
 ## Behavior
 Interaction patterns — what a mechanism does, when to use it, when not. Each has a visible face elsewhere (the undo window is a toast; drop feedback is elevation plus highlight). Physics and hover feel live under Motion ([interaction-feel](entries/interaction-feel.md), [hover-response](entries/hover-response.md)). Cited reference: `REFERENCES.md`.
@@ -203,6 +205,8 @@ Interaction patterns — what a mechanism does, when to use it, when not. Each h
 - [Block Editor](entries/block-editor.md) — notion-style blocks, slash menu, zoomable outlines, live embeds, views as queries
 - [Spatial Input](entries/spatial-input.md) — gaze-and-pinch, XR pointing, world-anchored vs head-locked UI, rotary controls
 - [Voice Interaction](entries/voice-interaction.md) — listen, think, speak states; push-to-talk vs open mic, interruption, transcript echo
+- [Time Travel / Replay](entries/time-travel-history.md) — scrub past states, know you're not live, and tell recorded time from projected time
+- [Generative Suggestion Language](entries/generative-suggestion-language.md) — how AI output looks before and after you keep it: scope, ghosting, verbs, provenance
 
 ## Editorial (structure)
 Document-structure registers — the default structural baseline. Most carry
@@ -215,6 +219,7 @@ their own costume; strip to the deck system when only structure is wanted.
 - [Instructional Manual](entries/instructional-manual.md) — one-action steps, arrow vocabulary, warning ladder
 - [Recipe Editorial](entries/recipe-editorial.md) — the two-zone contract, scaling, cook mode
 - [80s Editorial (Style-Magazine Era)](entries/eighties-editorial.md) — The Face / i-D era: bold sans, rotated and stacked type, photo-type collision
+- [Type Specimen](entries/type-specimen.md) — a typeface as the content: weight ladders, glyph showings, live testers, axis controls
 
 ## Wardrobe
 Aesthetic registers: preset dial bundles over the foundations. Any structure
@@ -259,6 +264,12 @@ calibration references.
 - [Experimental Typography](entries/experimental-type.md) — letterforms pushed past convention: distorted, stretched, broken, custom
 - [Luxury Minimal (Fashion-House Minimalism)](entries/luxury-minimal.md) — vast space, tiny type, monochrome, one image at a time
 - [Tech Spec (Consumer-Hardware Spec Aesthetic)](entries/tech-spec.md) — product specs as design: big numerals, labels, dot-matrix, one signal colour
+- [Generic AI Look (The Anti-Wardrobe)](entries/generic-ai-look.md) — the unchosen default an agent ships: purple glow, icon tiles, card grids; diagnose, don't wear
+- [SaaS Neutral (The shadcn Default)](entries/saas-neutral.md) — zinc greys, 1px borders, 8px radius, Geist/Inter; the clean SaaS baseline, chosen or not
+- [Fluid Native (Physical Motion Register)](entries/fluid-native.md) — iOS-feel motion: springs that keep your throw, rubber-band edges, pills that morph
+- [Award Site (Agency Showcase Register)](entries/award-site.md) — Awwwards-style: preloader, giant type, smooth scroll, cursor follower, WebGL hero
+- [Tactile Toy (Object-Play Controls)](entries/tactile-toy.md) — controls as physical toys: dials, coins, tickets, receipts you crumple; playful and precise
+- [Creative Pro Tool](entries/creative-pro-tool.md) — DAW, video and 3D software look: quiet neutral chrome, the work as the loudest thing
 
 ## Layout
 Fronted by `LAYOUT.md` (the seven-variable matrix, coordinate table, tension table).
@@ -290,6 +301,8 @@ Fronted by `LAYOUT.md` (the seven-variable matrix, coordinate table, tension tab
 - [Comics / Panel Layout](entries/comics-panels.md) — panels, gutters, balloons; layout as time
 
 - [Image Cloud (3D Photo Gallery)](entries/image-cloud.md) — images floating on a sphere or depth field; drift, spin, click to focus
+- [Workspace Modes](entries/workspace-modes.md) — few regions on screen; the rest reached by modes or a slot that follows selection
+- [Process Graph](entries/process-graph.md) — work as a dependency graph: inputs, the active task, what waits on it and when
 
 ## Candidate future entries
 Grow on demand: when a request names a look with no entry, research it,

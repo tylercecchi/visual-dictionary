@@ -86,4 +86,5 @@ the few actions that genuinely cannot be reversed.
 [[selection-model]] (bulk actions need single-step undo),
 [[drag-and-drop]] (moves should undo), [[form-grammar]] (draft
 preservation is recovery for forms), [[loading-language]] (optimistic UI
-and its rollback), [[visible-accessibility]] (timed windows need pause).
+and its rollback), [[visible-accessibility]] (timed windows need pause),
+[[time-travel-history]] (looking, not reverting).

@@ -28,6 +28,7 @@ to dark-mode fleet dashboard. Maps are charts with geography's rules.
 - **terrain treatment** — flat fills, hillshade (lit relief — a [[material-texture]] normal-map cousin), hypsometric elevation ramps ([[gradients]] with conventions: green-brown-white), contour linework ([[generative-art]] adjacent)
 - **label system** — the hardest craft: size/weight/case hierarchy by feature class ([[typographic-voice]]), halos or masks for legibility, density thresholds per zoom
 - **genre wardrobe** — vintage atlas (paper [[material-texture]], engraved [[hatching-sketch]] relief, serif labels), blueprint, neon-dark ops ([[fui]] kinship), watercolor; each is a fixed costume
+- **map vs diagram** — a map answers "where is it"; a diagram answers "what's next". Following a fixed route usually wants the diagram ([[wayfinding-signage]]); exploring an area wants the map
 
 ## Techniques
 
@@ -67,4 +68,5 @@ to dark-mode fleet dashboard. Maps are charts with geography's rules.
 [[typographic-voice]] (labels), [[gradients]] (elevation/choropleth ramps),
 [[material-texture]] + [[hatching-sketch]] + [[print-artifacts]] (the vintage
 costume), [[fui]] (ops-dashboard register), [[color-roles]] (basemap must
-join the product's system).
+join the product's system),
+[[wayfinding-signage]] (the diagram side).

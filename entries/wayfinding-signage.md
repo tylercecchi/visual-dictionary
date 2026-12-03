@@ -3,7 +3,8 @@ name: wayfinding-signage
 title: Wayfinding / Transit Signage
 summary: "panel colors as category, pictograms, arrow grammar, route discs"
 category: wardrobe
-aliases: [signage system, wayfinding, airport signage, transit signage, metro map style, subway signage, station signs, pictograms, directional arrows, sign typography, frutiger airport, helvetica subway, line color coding, route disc, tube map, environmental graphics, exit sign style]
+aliases: [signage system, wayfinding, airport signage, transit signage, metro map style, subway signage, station signs, pictograms, directional arrows, sign typography, frutiger airport, helvetica subway, line color coding, route disc, tube map, environmental graphics, exit sign style, turn by turn, walking directions, line diagram]
+jobs: [follow a route while walking, get directions without reading, know the next turn at a glance]
 media: [css, svg]
 ---
 
@@ -47,6 +48,9 @@ built to be read at distance, in motion, by anyone.
   on a baseline; color contrast checked against the panel
 - **map register** — Beck-style diagram (45°/90°, evenly spaced
   stations) vs geographic ([[cartographic-style]])
+- **glance distance** — arm's length while moving outdoors: next-step numeral ~64–96px, one instruction per view, 7:1 contrast; across a room, scale by distance. Test in sunlight and while walking
+- **distance as hero** — arrow + number ("↱ 120 m") leads; street name second; map or line diagram third
+- **attention** — eyes-free first where hands and eyes are busy: audio and haptic cues, with the screen as confirmation
 
 ## Techniques
 

@@ -69,6 +69,8 @@ of exploration doesn't cost precision.
 - React Aria `useSlider`, Radix Slider; Leva, Tweakpane — verify currency
 - Interface Lineage (further reading): https://interfacelineage.com/track-and-thumb-slider, https://interfacelineage.com/two-axis-control, https://interfacelineage.com/rotary-control-tuning-dial
 
+- How these look (knob anatomy, meters, displays): [[instrument-controls]]
+
 ## Search queries
 
 - `style input range thumb track fill css`

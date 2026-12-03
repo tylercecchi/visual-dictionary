@@ -111,4 +111,5 @@ visual presence), [[loading-language]] (thinking and activity states),
 split), [[block-editor]] (in-place edit hosts), [[modal-dialog]]
 (approval prompts), [[undo-recovery]] (reverting AI changes),
 [[autocomplete-typeahead]] (inline completions), [[inline-commands]]
-(slash-invoked AI), [[status-signals]] (agent run state).
+(slash-invoked AI), [[status-signals]] (agent run state),
+[[generative-suggestion-language]] (proposals that aren't diffs), [[process-graph]], [[time-travel-history]].

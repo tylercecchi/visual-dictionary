@@ -86,7 +86,7 @@ const entries = readdirSync(join(ROOT, "entries"))
 
 const data = {
   entries: entries.map((e) => ({
-    name: e.name, title: e.title, category: e.category, summary: e.summary, aliases: e.aliases, media: e.media,
+    name: e.name, title: e.title, category: e.category, summary: e.summary, aliases: e.aliases, jobs: e.jobs, media: e.media,
     cues: e.cues, body: e.body, html: md(e.text),
   })),
   docs: Object.fromEntries(["CLAUDE.md", "LAYOUT.md", "LIBRARIES.md", "INDEX.md", "TEMPLATE.md"].map((d) => [d, md(read(d))])),

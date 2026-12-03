@@ -26,6 +26,7 @@ third — created by deliberate contrast in size, weight, color, and space.
 - **saturation budget** — how many elements get the accent color; one is a focal point, five is camouflage
 - **spatial isolation** — whitespace around an element is emphasis without ink
 - **levels count** — a hierarchy deeper than ~3 visible levels per view stops being legible
+- **stage** — the squint-test winner should be what must be understood or decided now, not the most decorated thing
 
 ## Techniques
 

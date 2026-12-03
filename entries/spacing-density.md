@@ -3,7 +3,8 @@ name: spacing-density
 title: Spacing / Density
 summary: "whitespace system; compact vs airy register"
 category: foundations
-aliases: [whitespace, padding, breathing room, cramped, airy, compact, dense, negative space, spacing scale, gutters]
+aliases: [whitespace, padding, breathing room, cramped, airy, compact, dense, negative space, spacing scale, gutters, room to breathe]
+jobs: [give a crowded screen room to breathe]
 media: [css]
 ---
 
@@ -23,6 +24,7 @@ is craft.
 
 - **spacing scale** — the allowed values (4/8-based, or a geometric scale); ad-hoc pixel values are how seams happen
 - **density register** — compact / comfortable / spacious; some products ship it as a user setting, every product should *choose* one deliberately
+- **levers of airy** — *whitespace* and *subtraction*. For "too busy" or "room to breathe", count the regions and surfaces on screen first, remove or defer some ([[workspace-modes]], [[disclosure]]), then adjust padding
 - **proximity grouping** — space *within* a group must be visibly smaller than space *between* groups; this ratio (aim ~2×) is most of layout legibility
 - **padding-to-content ratio** — generous padding reads calm/premium; tight reads utilitarian; must track [[shape-language]] (big radius wants big padding)
 - **edge tension** — how close content sits to container/viewport edges; margins are the frame

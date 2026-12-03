@@ -27,6 +27,8 @@ colors you like.
 - **accent budget** — how many things per view wear the accent ([[visual-hierarchy]]: ideally one)
 - **value spacing** — enough lightness distance between surface levels to read as layers ([[elevation]] in dark mode *is* this dial)
 - **temperature** — the warm/cool lean of the neutrals; sets the product's emotional register
+- **accent meaning** — one stated meaning (generated, live, needs you, or primary action). In real tools the hue sometimes doubles (a record button too), so keep doubles apart by shape and place. Chrome spending many hues on categories is worth questioning
+- **actor identity** — in chrome, tell people, agents and categories apart by glyph, name or position before hue; live cursors and selections may keep hue ([[presence-collaboration]])
 
 ## Techniques
 
