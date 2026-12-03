@@ -42,7 +42,7 @@ Cross-cutting libraries go in LIBRARIES.md, not here.>
 
 ## Blind spots   (optional — wardrobes and metaphors: what this register can't express)
 
-## Build notes   (optional — per-tool gotchas, each reproduced before it's recorded)
+## Build notes   (optional — per-tool gotchas, each marked reproduced or reported, with a date)
 
 ## Search queries
 

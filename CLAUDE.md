@@ -77,8 +77,10 @@ split at the edges", "old-print texture", "soft light leaking off the button"):
    medium (CSS → SVG → Canvas 2D → WebGL/GLSL).
 3. **Pick the medium first, then the technique.** The cheapest medium that
    achieves the look wins — cheapest to *run*. What is quick to author (or
-   to script in a design tool) never decides the design. Don't reach for a shader when `backdrop-filter`
-   does it; don't fight CSS when the look is fundamentally a fragment shader.
+   to script in a design tool) never decides the design. Don't reach
+   for a shader when `backdrop-filter` does it; don't fight CSS when the
+   look is fundamentally a fragment shader. When scripting Figma, check
+   `BUILD-NOTES/figma.md` (unverified reports).
 4. **Find the library.** Entries list *starting points* (known libraries and
    reference implementations) but these go stale. Also check `LIBRARIES.md` —
    the registry of cross-cutting libraries that implement many entries at
@@ -194,6 +196,7 @@ reaches for. So when nothing fits:
 - `LAYOUT.md` — the layout matrix (structure) and the interaction-surface contracts (the surfaces themselves are `components` entries).
 - `LIBRARIES.md` — registry of cross-cutting libraries spanning many entries.
 - `REFERENCES.md` — knowledge sources consulted and cited, with their usage terms.
+- `BUILD-NOTES/` — per-tool authoring traps, each marked reported or reproduced.
 - `entries/` — one file per attribute, flat; category lives in frontmatter
   (`foundations`, `components`, `behavior`, `editorial`, `wardrobe`,
   `layout`, and the effect/material categories).
