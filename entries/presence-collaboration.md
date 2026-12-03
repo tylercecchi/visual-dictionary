@@ -3,7 +3,8 @@ name: presence-collaboration
 title: Presence & Collaboration
 summary: "live cursors, facepiles, follow mode, comment threads, sync and conflict state"
 category: behavior
-aliases: [multiplayer, multiplayer cursors, live cursors, presence cursors, presence indicators, collaborators, real time collaboration, realtime collaboration, co-editing, coediting, facepile, facepiles, avatar stack, who is online, follow mode, comment threads, resolve comments, share link, share dialog, sharing permissions, local first, offline sync, sync status, merge conflicts, reactions, emoji reactions]
+aliases: [multiplayer, multiplayer cursors, live cursors, presence cursors, presence indicators, collaborators, real time collaboration, realtime collaboration, co-editing, coediting, facepile, facepiles, avatar stack, who is online, follow mode, comment threads, resolve comments, share link, share dialog, sharing permissions, local first, offline sync, sync status, merge conflicts, reactions, emoji reactions, multiple agents, many agents, agent roster, agent status list]
+jobs: [watch several people or agents working at once, see who is working on what]
 media: [css, svg, canvas]
 ---
 
@@ -53,6 +54,12 @@ document converges without anyone pressing save.
 - **colour assignment** — stable per user per document from a 8-12 hue palette with AA contrast for label text; the same colour drives cursor, selection tint (~20-30% alpha), avatar ring, and block outline
 - **roster cap** — facepile shows 3-5 avatars then "+N"; order by recency of activity; availability dot (active / idle / away) per [[chips-badges-avatars]]
 - **follow mode** — click an avatar to lock your viewport to theirs; a coloured frame around the viewport signals "following"; any manual pan/scroll breaks follow
+
+**Agents and many actors**
+- **depth per actor** — glyph + name + one-line status + small activity meter (the default), vs a live view of each actor's screen (high cost, little information; reserve for debugging)
+- **handoffs** — show who passes what to whom, at the moment it happens ([[process-graph]])
+- **decision cards** — disagreement or a needed choice as one card: options, the default, and when the default applies
+- **identity** — glyph and name in rosters and tracks; hue only for live cursors and selections
 
 **Discussion**
 - **anchor fidelity** — threads pin to a range/object id, not pixels; on anchor deletion keep the thread as "orphaned" rather than dropping it
@@ -112,4 +119,5 @@ document converges without anyone pressing save.
 most), [[block-editor]] (co-edited documents), [[toast-notification]]
 (sync banners, "X joined"), [[undo-recovery]] (per-user undo under merge),
 [[status-signals]] (saved/offline indicators), [[selection-model]]
-(remote selections), [[color-roles]] (identity hues).
+(remote selections), [[color-roles]] (identity hues),
+[[process-graph]], [[time-travel-history]] (catching up), [[ai-interaction]].

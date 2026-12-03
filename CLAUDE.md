@@ -19,18 +19,55 @@ separately and composed (see the doctrine under the layout section).
 When the user describes a visual quality they want ("frosted", "the colors
 split at the edges", "old-print texture", "soft light leaking off the button"):
 
-1. **Resolve the term.** Use the MCP `resolve()` tool (or grep `entries/`
+0. **Frame the moment** — new screens and products only; skip for a fix, a
+   named effect, or a brief that already settles these. Answer in a line each:
+   - **Who**, and in what **moment** (walking outdoors, anxious, overseeing)?
+   - **Core value:** what does this product uniquely deliver?
+   - **Stage:** what must be understood or decided *now*? It is the default
+     claim on the hero slot; say why if something else takes it.
+   - **Context of use:** glance distance, light, free hands, attention.
+     Does the scale (type, contrast, reach) actually follow from these?
+   - **Domain:** for a domain tool (DAW, video editor, IDE), what do its
+     tools already agree on? Look at two or three before picking a look;
+     a right answer about the material can miss what the tools feel like.
+
+   Then ask, before building:
+   - **Directions.** Mood words with no structure or register ("fun,
+     colorful", "modern") are an unframed brief: offer 2-3 directions, each
+     structure × wardrobe × signature idea, and let the designer pick.
+   - **Signature idea.** Does it amplify the core value, or literalize a
+     tagline or metaphor? Where does the metaphor stop, and what can't it
+     express (footage has no future)?
+   - **Scenario.** Is the demo content what a typical user meets, or what
+     flatters the concept? Say so when it's deliberately dramatic.
+   - **Systems that act or spend for the user.** Can they see what's
+     projected, and progress and cost against a limit?
+
+   These are questions, not rules: an answer that breaks the pattern for a
+   stated reason is fine. Fit to the moment is the constant.
+
+1. **Resolve the term.** For a new screen, send at least one query phrased
+   as the **job** ("see what's waiting on whom") as well as the look; a
+   query that names a solution ("map with bottom sheet") only confirms
+   it. A **weak match** is a likely gap: say so, don't adopt the top
+   result. Use the MCP `resolve()` tool (or grep `entries/`
    for the user's words) — every entry lists `aliases` and *perceptual
    cues* precisely so vague descriptions land on the canonical name, and
    `resolve()` flags a **close call** when candidates are within 2 points.
    If nothing matches, `browse()` / `INDEX.md` by category.
 
+   **"Looks AI-made", generic, templated, or slop** is checked against
+   `generic-ai-look` first: count the tells, ask whether any were chosen
+   on purpose (several are real wardrobes), and settle a direction with
+   the designer before stripping anything. It is an anti-wardrobe:
+   diagnose with it, never compose with it.
+
    **Vague critique with no nameable look** ("feels off", "too busy",
    "looks cheap", "needs polish") is diagnosed, not grepped: audit the
    actual UI against the foundation entries — `visual-hierarchy` (squint
-   test, accent budget), `spacing-density` (within-vs-between),
+   test, accent budget), `spacing-density` (count the regions, then within-vs-between),
    `text-block-grammar` (proximity/attachment), `color-roles` (surface
-   saturation), `elevation`/`light-on-flat` (shadow coherence),
+   saturation, one stated accent meaning), `elevation`/`light-on-flat` (shadow coherence),
    `motion-ceremony` (budget) — report the attribute-level findings, then
    fix them. **UI-building with no aesthetic language at all** ("build the
    settings page") still routes through the dictionary: layout coordinate
@@ -39,7 +76,8 @@ split at the edges", "old-print texture", "soft light leaking off the button"):
    (named parameters of the effect), and implementation techniques ordered by
    medium (CSS → SVG → Canvas 2D → WebGL/GLSL).
 3. **Pick the medium first, then the technique.** The cheapest medium that
-   achieves the look wins. Don't reach for a shader when `backdrop-filter`
+   achieves the look wins — cheapest to *run*. What is quick to author (or
+   to script in a design tool) never decides the design. Don't reach for a shader when `backdrop-filter`
    does it; don't fight CSS when the look is fundamentally a fragment shader.
 4. **Find the library.** Entries list *starting points* (known libraries and
    reference implementations) but these go stale. Also check `LIBRARIES.md` —

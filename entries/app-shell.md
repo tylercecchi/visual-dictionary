@@ -35,11 +35,12 @@ a page layout; it's the frame that *hosts* page layouts.
 
 ## Dials
 
-- **pane count & roles** — sidebar+content (the default), +topbar, +inspector/TOC (the triptych), master-detail (list drives detail); every pane must earn its pixels ([[spacing-density]]: framed shells justify themselves with density)
+- **pane count & roles** — sidebar+content (the default), +topbar, +inspector/TOC (the triptych), master-detail (list drives detail); a pane visible at all times must earn its pixels; if it can't, make it a mode or a selection-driven slot ([[workspace-modes]])
 - **sidebar weight** — full nav rail (labels+icons, ~240px), collapsed icon rail (~64px, expandable), or overlay drawer; collapsibility is a *state*, design both
 - **scroll ownership** — which panes scroll independently and which are fixed; sticky section headers inside panes; the shell itself never scrolls
 - **chrome separation** — how panes divide: [[border-stroke]] hairlines (dense/technical), background shifts ([[elevation]] surface levels, softer), or pure [[spacing-density]] gaps (airy, rare in shells)
 - **content max-width** — whether the content pane caps line length ([[typographic-voice]] measure) or fills (dashboards); the reading-vs-working register
+- **concurrency** — how many regions are open at once; count them before touching padding. Presence can be replaced by events (a tab, a selection) on desktop too, not only at narrow widths
 
 ## Content contract
 
@@ -79,4 +80,5 @@ navigation *presence*. Topbar survives; everything else yields to content.
 Wraps [[dashboard-tiles]], [[timeline-feed]], [[centered-stack]] and others;
 [[border-stroke]] + [[elevation]] (pane separation), [[spacing-density]]
 (the density obligation), [[terminal-aesthetic]] (TUI shells are this),
-[[grid-systems]] (the page-level skeleton it frames).
+[[grid-systems]] (the page-level skeleton it frames),
+[[workspace-modes]] (the fewer-regions alternative; offer both).

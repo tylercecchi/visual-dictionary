@@ -43,6 +43,7 @@ to disappear.
 - **state ceremonies** — center-stage feedback pulses for tap-to-play/pause and double-tap-skip (±10s with ripple count), buffering as a centered spinner *only* when stalled ([[loading-language]] delay law), keyboard parity (space, arrows, f, m) throughout
 - **detached states** — mini-player (corner-docked [[card]] with transport essentials, draggable, swipe-to-dismiss) and PiP (the OS version); playback continuity across navigation is the point — the mini-player is a [[toast-notification]]-positioned surface with a media heart
 - **audio register** — no frame to overlay, so chrome *is* the surface: artwork + transport as a card or persistent bottom bar ([[app-shell]] dock logic); waveform scrubbers ([[audio-reactive]]) where seeking precision matters
+- **hands-elsewhere audio** — when earbuds or a car control transport, on-screen controls go secondary and the content or next step takes the stage
 
 ## Content contract
 

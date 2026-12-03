@@ -6,6 +6,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseEntry, resolve } from "../lib/resolve.mjs";
+import { HOLDOUT_JOBS, GAPS } from "./findability-holdout.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const entries = readdirSync(join(ROOT, "entries"))
@@ -13,6 +14,17 @@ const entries = readdirSync(join(ROOT, "entries"))
   .map((f) => parseEntry(f.replace(/\.md$/, ""), readFileSync(join(ROOT, "entries", f), "utf8")));
 
 export const CASES = [
+  // job phrasings
+  ["follow a route while walking without reading", ["wayfinding-signage"]],
+  ["see what each agent is waiting on", ["process-graph"]],
+  ["rewind the project to an earlier moment", ["time-travel-history"]],
+  ["show which parts the AI suggested", ["generative-suggestion-language"]],
+  ["show which parts ai made", ["generative-suggestion-language"]],
+  ["watch several people or agents working at once", ["presence-collaboration"]],
+  ["fewer panels open at once", ["workspace-modes"]],
+  ["inspector follows selection", ["workspace-modes"]],
+  ["room to breathe", ["spacing-density"]],
+  ["puffy balloon letters", ["inflatable"]],
   ["neobrutalism", ["neobrutalism"]],
   ["thick black borders and hard shadows like gumroad", ["neobrutalism"]],
   ["kidcore", ["kidcore"]],
@@ -67,6 +79,24 @@ export const CASES = [
   ["banking app look", ["warm-consumer"]],
   ["glass only on the button you press", ["pressable-glass"]],
   ["black and white ai product glass buttons", ["pressable-glass"]],
+  ["it looks ai generated", ["generic-ai-look"]],
+  ["this is ai slop", ["generic-ai-look"]],
+  ["looks like every vibe coded app with purple gradients", ["generic-ai-look"]],
+  ["too templated, cookie cutter", ["generic-ai-look"]],
+  ["clean modern saas look", ["saas-neutral"]],
+  ["it looks like every shadcn app", ["saas-neutral"]],
+  ["vercel style zinc ui", ["saas-neutral"]],
+  ["make it feel native like ios", ["fluid-native"]],
+  ["springy interruptible animations with rubber banding", ["fluid-native"]],
+  ["dynamic island morphing pill", ["fluid-native"]],
+  ["make it award winning like awwwards", ["award-site"]],
+  ["creative agency site with a cursor follower and preloader", ["award-site"]],
+  ["playful toy-like controls", ["tactile-toy"]],
+  ["delete crumples like a receipt", ["tactile-toy"]],
+  ["satisfying fidget interactions", ["tactile-toy"]],
+  ["fluted glass background", ["fluted-glass"]],
+  ["ribbed shower door glass effect", ["fluted-glass"]],
+  ["reeded glass", ["fluted-glass"]],
   ["I accidentally deleted something and it's just gone", ["undo-recovery"]],
   ["too many are you sure popups", ["undo-recovery"]],
   ["let people take back a delete for a few seconds", ["undo-recovery"]],
@@ -268,4 +298,8 @@ for (const [phrase, expected] of CASES) {
   if (status !== "PASS") console.log(`${status.padEnd(5)}| ${JSON.stringify(phrase)} -> want ${JSON.stringify(expected)}\n        got: ${r.join(", ") || "(nothing)"}`);
 }
 console.log(`\n${pass} PASS / ${top3} TOP3 / ${fail} FAIL of ${CASES.length}`);
+const weakCases = CASES.filter(([p]) => resolve(entries, p, 1)[0]?.confidence === "weak").length;
+const held = HOLDOUT_JOBS.filter(([p, ok]) => ok.includes(resolve(entries, p, 1)[0]?.name)).length;
+const caught = GAPS.filter((p) => (resolve(entries, p, 1)[0]?.confidence ?? "weak") === "weak").length;
+console.log(`held-out jobs ${held}/${HOLDOUT_JOBS.length} first · known gaps flagged weak ${caught}/${GAPS.length} · good cases wrongly flagged weak ${weakCases}/${CASES.length} (informational; do not tune to the held-out set)`);
 if (fail) process.exit(1);

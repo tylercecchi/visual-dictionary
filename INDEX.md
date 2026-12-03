@@ -46,6 +46,7 @@ layout variable matrix that fronts the layout category.
 
 ## Surface & material
 - [Frosted Glass](entries/frosted-glass.md) — backdrop blur panels; glassmorphism
+- [Fluted / Reeded Glass](entries/fluted-glass.md) — ribbed glass that slices the view behind into repeated vertical strips
 - [Film Grain / Noise Texture](entries/film-grain.md) — analog grit over surfaces and gradients
 - [Iridescence / Holographic](entries/iridescence.md) — angle-shifting rainbow; oil slick, holo foil
 - [Specular / Metallic](entries/specular-metallic.md) — reflection, chrome, gloss vs matte
@@ -203,6 +204,8 @@ Interaction patterns — what a mechanism does, when to use it, when not. Each h
 - [Block Editor](entries/block-editor.md) — notion-style blocks, slash menu, zoomable outlines, live embeds, views as queries
 - [Spatial Input](entries/spatial-input.md) — gaze-and-pinch, XR pointing, world-anchored vs head-locked UI, rotary controls
 - [Voice Interaction](entries/voice-interaction.md) — listen, think, speak states; push-to-talk vs open mic, interruption, transcript echo
+- [Time Travel / Replay](entries/time-travel-history.md) — scrub past states, know you're not live, and tell recorded time from projected time
+- [Generative Suggestion Language](entries/generative-suggestion-language.md) — how AI output looks before and after you keep it: scope, ghosting, verbs, provenance
 
 ## Editorial (structure)
 Document-structure registers — the default structural baseline. Most carry
@@ -259,6 +262,11 @@ calibration references.
 - [Experimental Typography](entries/experimental-type.md) — letterforms pushed past convention: distorted, stretched, broken, custom
 - [Luxury Minimal (Fashion-House Minimalism)](entries/luxury-minimal.md) — vast space, tiny type, monochrome, one image at a time
 - [Tech Spec (Consumer-Hardware Spec Aesthetic)](entries/tech-spec.md) — product specs as design: big numerals, labels, dot-matrix, one signal colour
+- [Generic AI Look (The Anti-Wardrobe)](entries/generic-ai-look.md) — the unchosen default an agent ships: purple glow, icon tiles, card grids; diagnose, don't wear
+- [SaaS Neutral (The shadcn Default)](entries/saas-neutral.md) — zinc greys, 1px borders, 8px radius, Geist/Inter; the clean SaaS baseline, chosen or not
+- [Fluid Native (Physical Motion Register)](entries/fluid-native.md) — iOS-feel motion: springs that keep your throw, rubber-band edges, pills that morph
+- [Award Site (Agency Showcase Register)](entries/award-site.md) — Awwwards-style: preloader, giant type, smooth scroll, cursor follower, WebGL hero
+- [Tactile Toy (Object-Play Controls)](entries/tactile-toy.md) — controls as physical toys: dials, coins, tickets, receipts you crumple; playful and precise
 
 ## Layout
 Fronted by `LAYOUT.md` (the seven-variable matrix, coordinate table, tension table).
@@ -290,6 +298,8 @@ Fronted by `LAYOUT.md` (the seven-variable matrix, coordinate table, tension tab
 - [Comics / Panel Layout](entries/comics-panels.md) — panels, gutters, balloons; layout as time
 
 - [Image Cloud (3D Photo Gallery)](entries/image-cloud.md) — images floating on a sphere or depth field; drift, spin, click to focus
+- [Workspace Modes](entries/workspace-modes.md) — few regions on screen; the rest reached by modes or a slot that follows selection
+- [Process Graph](entries/process-graph.md) — work as a dependency graph: inputs, the active task, what waits on it and when
 
 ## Candidate future entries
 Grow on demand: when a request names a look with no entry, research it,

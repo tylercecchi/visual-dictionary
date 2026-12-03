@@ -479,6 +479,7 @@ dictionary exists to push past. The division of labor: shadcn supplies
 the contract-correct skeleton; the dictionary's systems ([[color-roles]],
 [[shape-language]], [[elevation]], [[spacing-density]],
 [[typographic-voice]], [[motion-ceremony]]) are what you restyle it with.
+Its unrestyled default is itself a register, [[saas-neutral]].
 **Stack-rule class: moderate** in any React project; it is often already
 present — inventory before adding anything that duplicates it.
 
@@ -611,6 +612,133 @@ own techniques when the project isn't React or Swift.
 
 ---
 
+## Paper Shaders — shaders.paper.design (registered 2026-11-23)
+
+**What:** 30 zero-dependency canvas shaders by Lost Coast Labs (Paper,
+paper.design), for backgrounds, logo/text masks, and image filters,
+animated or static. Every shader is a component whose props are its
+dials (the mesh gradient: `colors` up to 10, `distortion`, `swirl`,
+`grainMixer`, `grainOverlay`, plus shared `speed`, `frame`, `scale`,
+`rotation`, `offsetX/Y`, `fit`, `minPixelRatio`, `maxPixelCount`). Each
+can be designed visually in the Paper app and exported as code. Repo:
+github.com/paper-design/shaders (~4k stars).
+
+**Install model:** `npm i @paper-design/shaders-react` (React 18/19) or
+`npm i @paper-design/shaders` (vanilla, ESM only). No three.js and no
+runtime dependencies. Vue and other frameworks are not supported yet.
+**Stack-rule class: trivial-to-moderate.** It is a small npm package
+with no new paradigm, but it is still WebGL, so confirm with the user
+when it would be the project's first canvas/WebGL code.
+
+**Licence:** Apache-2.0. Commercial use in sites, apps, and products is
+allowed with no visible attribution. Anyone redistributing the code
+inside another shader library or tool must keep its LICENSE and NOTICE
+files. There is no paywall.
+
+**Coverage map** (verified 2026-11-23 for mesh gradient only; the rest
+are mapped from their names, so check the live demo before citing a
+dial):
+
+| Shader | Entries |
+|---|---|
+| mesh gradient, static mesh gradient, static radial gradient, grain gradient | [[mesh-gradient]], [[gradients]], [[film-grain]], [[dirty-gradients]] |
+| dithering, image dithering | [[dithering]] |
+| halftone dots, halftone cmyk | [[halftone]], [[print-artifacts]] |
+| paper texture | [[material-texture]], [[paper-ephemera]] |
+| fluted glass, lens distortion | [[fluted-glass]], [[refraction-displacement]], [[frosted-glass]] |
+| water | [[liquid-ripple]], [[caustics]] |
+| liquid metal | [[liquid-metal]], [[specular-metallic]] |
+| heatmap | [[false-color]] |
+| gem smoke, smoke ring | [[fire-smoke]], [[iridescence]] |
+| god rays | [[volumetric-light]] |
+| perlin, simplex noise, neuro noise, warp, swirl, waves, spiral | [[procedural-noise]], [[generative-art]] |
+| voronoi | [[voronoi-cellular]] |
+| metaballs | [[sdf-rendering]], [[morphing]] |
+| dot grid, dot orbit, color panels | [[generative-art]], [[radial-orbital]] |
+| pulsing border | [[glow-bloom]], [[border-stroke]], [[ai-orb]] |
+
+**Caveats:** it is at version 0.0.x and the README warns that breaking
+changes ship within that range, so **pin the exact version**. The
+default `minPixelRatio` is 2 (it renders at double resolution), so on
+large or full-bleed canvases set `maxPixelCount`. SSR, no-WebGL
+fallbacks, and reduced motion are not documented. Use `speed={0}` for
+the reduced-motion still frame and give it a static CSS fallback.
+
+**When to prefer it:** a gradient, grain, halftone, or noise field
+behind or inside product UI, in a React or vanilla project, where the
+look sits between what CSS can do and what a full three.js scene would
+justify. It beats Radiant when you want an npm package with typed props
+over vendored source. It beats hand-written GLSL whenever one of its 30
+shaders covers the look.
+
+---
+
+## Bencho — bencho.dev (registered 2026-11-23)
+
+**What:** Lorenzo Cabra's library of 184 interactive React "blocks"
+(micro-interactions and small product components), with Web Audio
+interface **Sounds** (no audio files; `play("tick")`), **Finds** (a
+curated gallery of other designers' interactions, each credited), and
+**Bench** (a canvas for tuning blocks side by side). Every block page
+has a **Copy prompt** button for agents. The site groups blocks by input
+verb: Hover 48, Press 63, Drag 40, Loading 13, Type 8, Select 6, Swipe
+4, Slide 2. Repo: github.com/cabralorenzo/bencho.
+
+**Install model:** shadcn registry,
+`npx shadcn@latest add https://bencho.dev/r/<block>.json`, which adds
+the block with its stylesheet, packages, and `--bencho-` colour tokens.
+You can also copy the folder from the repo by hand, then
+`npm i framer-motion lucide-react` and import `tokens.css`. Either way
+you own vendored source. Block props map to the knobs on the site. Dark
+mode follows `data-theme="dark"` or the system setting. There is also an
+MCP server (Claude Code, Cursor, Codex) that pastes blocks into the
+project, but it is **Pro only**. **Stack-rule class: moderate**, because
+it brings framer-motion. In a project that already uses a different
+motion library, port the block or use the entry's own technique.
+
+**Licence and paywall, which matter here.** The free blocks are **MIT**:
+48 blocks and 24 sounds in the repo. The site's photographs, the Bencho
+name, and the goat mascot are not licensed. Two sounds are rebuilt from
+cuelume.dev (see THIRD_PARTY.md). **Bencho Pro (€99/year, or a one-time
+"Forever" plan)** gates the full source of every block, all sounds, the
+MCP server, and an unlimited Bench, under a separate Pro licence that
+was not read at registration. The site does not say which blocks are
+free, so check the repo before you build on one. If a block is
+Pro-only, tell the user before they build on it.
+
+**Coverage map:**
+
+| Group / blocks | Entries |
+|---|---|
+| Toasts: Toast stack, Notify, Feedback bar | [[toast-notification]], [[live-feedback]] |
+| Islands: Dynamic island, Music/Call/Flight island | [[fluid-native]], [[layout-motion]], [[morphing]], [[status-signals]] |
+| Destructive and confirm: Hold to delete, Inline confirm, Confirm send, Slide to confirm, Dust delete | [[undo-recovery]], [[control-language]], [[dissolve-disintegration]] |
+| Disclosure and menus: FAQ accordion, Pill accordion, Dropdown, Radial menu, Create menu, Radial pop-out | [[disclosure]], [[popover-menu]], [[menu-design]] |
+| Controls: Liquid toggle, Elastic slider, Range, Range dial, Picker wheel, Option wheel, Drag stepper, Budget slider | [[continuous-controls]], [[control-language]], [[interaction-feel]] |
+| Drag: Reorder list, Upload dropzone, Card swap, Resizable panels, Split view, Image compare, Page peel | [[drag-and-drop]], [[panes-and-tiling]], [[origami-fold]] |
+| Gestures: Swipe deck, Pull to refresh, Carousel, Date reel, Slingshot | [[touch-gestures]], [[carousel-filmstrip]], [[squash-and-stretch]] |
+| Hover: Tilt card, Magnetic letters, Magnetic dots, Image trail, Edge light, Eye tracker, Escape button, Magnifying dock | [[hover-response]], [[cursor-effects]] |
+| Loading: Shimmer text, Image shimmer, Skeleton morph, Dot/Wave/Pixel/Blocks loaders | [[loading-language]], [[shimmer-sheen]] |
+| AI: Thinking orb, Thinking loader, AI chat input, AI autocomplete, Voice chat, Listen | [[ai-orb]], [[ai-interaction]], [[voice-interaction]], [[autocomplete-typeahead]] |
+| Text: Text fade/rise/blur, Falling text, Foggy word, Flap board, Rolling counter | [[kinetic-type]], [[animated-numbers]] |
+| Inputs: Command bar, Tag input, One-time code, Password strength, Form error | [[command-palette]], [[form-grammar]], [[chips-badges-avatars]] |
+| Data: Market chart, 3D bar chart, Gauge, Heart rate, Network graph | [[chart-voice]], [[dashboard-tiles]] |
+| Toys: Dice, Coin, Crumpled receipt, Ticket, Folding bill, Slingshot, Flap board, Jelly tabs | [[tactile-toy]], [[squash-and-stretch]], [[paper-ephemera]] |
+| Effects: Progressive blur, Metaballs, Particles, ASCII wake, Genie effect, Glass bubble, Confetti, Ink bloom | [[progressive-blur]], [[particles]], [[ascii-rendering]], [[genie-warp]], [[frosted-glass]] |
+
+**Caveats:** blocks are tuned as showcases, so check them against the
+project's [[motion-ceremony]] budget and reduced-motion handling, as
+with React Bits. Sounds have no dictionary entry. Route them to Bencho
+(or userinterface.wiki's sound rules), and require a visual equivalent
+and a mute toggle.
+
+**When to prefer it:** a React product that needs one specific
+micro-interaction (an island, a hold-to-delete, a liquid toggle) that is
+well made and ready to tune. Prefer transitions.dev for plain open/close
+transitions, and the entry's own technique outside React.
+
+---
+
 # Craft Rules & Tuning Tools
 
 Not effect libraries — *quality-rule sets* and *dial-tuning tools*.
@@ -694,6 +822,131 @@ vocabulary" step turns into more than two rounds of guess-and-check.
 Motion if absent — moderate then). **Cautions:** Interface Craft is
 paywalled — surface it as a learning resource, never scrape; verify
 DialKit's framework adapters at use time.
+
+## Impeccable — impeccable.style (registered 2026-11-23)
+
+**What:** Paul Bakaus's design-vocabulary pack for coding agents. It
+started from Anthropic's frontend-design skill and now has ~115k
+stars. It has three parts:
+- **24 commands** run as `/impeccable <cmd>`, in six groups: Create
+  (`shape`), Evaluate (`audit`, `critique`), Refine (`animate`,
+  `bolder`, `colorize`, `delight`, `layout`, `overdrive`, `quieter`,
+  `typeset`), Simplify (`adapt`, `clarify`, `distill`), Harden
+  (`harden`, `onboard`, `optimize`, `polish`), and System (`document`,
+  `extract`, `generate`, `init`, `live`).
+- **Context files:** `PRODUCT.md` and `DESIGN.md`.
+- **A deterministic "slop" detector:** 62 rules that need no LLM, plus
+  6 design-review patterns, across nine areas (design-system drift,
+  visual details, typography, colour, layout, motion, copy, imagery,
+  general quality).
+
+Repo: github.com/pbakaus/impeccable.
+
+**Install model:** `npx impeccable install`, or the Claude Code plugin
+(`/plugin marketplace add pbakaus/impeccable`), or `npx skills add
+pbakaus/impeccable` for the skill alone. It supports ~19 agents. The
+skill runs a downloaded engine binary from `~/.impeccable/bin/`.
+**Stack-rule class: trivial** for the codebase, since it adds no runtime
+dependency, but **confirm before installing** because of the cautions
+below.
+
+**Licence:** Apache-2.0 (Copyright 2025 Paul Bakaus). You may adapt it
+with credit and must keep its NOTICE. It is free, with no paywall found.
+
+**What maps where:**
+
+| Its command / rule area | Entries |
+|---|---|
+| the slop catalog as a whole | [[generic-ai-look]] (our anti-wardrobe; its tell list in our dial vocabulary) |
+| `critique`, `audit`, `polish`; general-quality rules | the vague-critique path: [[visual-hierarchy]], [[spacing-density]], [[text-block-grammar]], [[visible-accessibility]] |
+| `typeset`; typography rules (flat hierarchy, crushed tracking, all-caps body, line length, orphans) | [[typographic-voice]], [[type-composition]], [[text-block-grammar]] |
+| `colorize`; colour rules (gradient text, grey on colour, glow halos) | [[color-roles]], [[glow-bloom]], [[gradients]] |
+| `layout`, `distill`, `quieter`, `bolder`; layout rules (nested cards, identical card grids, monotonous spacing) | [[visual-composition]], [[spacing-density]], [[card]], [[grid-systems]] |
+| visual-detail rules (hard offset shadows, hairline plus wide shadow, extreme radius) | [[elevation]], [[border-stroke]], [[shape-language]] |
+| `animate`, `delight`, `overdrive`; motion rules (bounce on routine dialogs, pulsing dots, marquees) | [[motion-ceremony]], [[interaction-feel]] |
+| `harden`, `onboard`, `clarify` | [[form-grammar]], [[live-feedback]], [[coach-marks]] |
+| `document`, `extract`, `init` (DESIGN.md) | the custom-wardrobe dial sheet |
+
+**Tension with this dictionary — name it when it fires.** Its slop
+rules flag *unchosen defaults*: glassmorphism, cream/beige palettes,
+italic serif display heads, hard offset shadows, purple gradients. Here
+those are deliberate wardrobes ([[frosted-glass]], [[soft-aesthetics]],
+[[neobrutalism]], [[fashion-editorial]]). A finding against a wardrobe
+the designer picked is not a defect. Treat each finding as "look
+closer", which is how the tool itself frames them.
+
+**Cautions:**
+- On a new design it fetches visual directions from impeccable.style and,
+  with telemetry on, anonymously records picks. The README says turning
+  telemetry off (`npx impeccable telemetry off`) also skips the fetch;
+  the docs site has said otherwise, so verify if it matters.
+- Its Claude Code hook runs even when you deny the model's commands.
+- `live` mode's Apply can launch the `claude` or `codex` CLI **with
+  approvals and sandboxing off** unless `IMPECCABLE_LIVE_COPY_AGENT` is
+  set to `chat` or `off`.
+
+Tell the user about these before installing. The detector on its own
+(`npx impeccable detect src/`, or a URL for rendered-page rules) is the
+low-risk way in.
+
+**Use as:** a lint pass after building, and a second opinion on the
+vague-critique diagnosis. Report its findings back in this dictionary's
+dial vocabulary.
+
+## Emil Kowalski's skills — aiforui.dev/skills (registered 2026-11-23)
+
+**What:** agent skills by Emil Kowalski (Linear design engineer, author
+of Sonner and Vaul), mostly about motion. The site lists 19 in five
+groups:
+- **Before you build:** `animation-vocabulary`, `pick-ui-library`,
+  `prototype` (variants with a switcher), `ask-emil` (a router).
+- **Building:** `emil-design-eng` (the main skill), `animate` (curve,
+  duration, properties), `choreograph` (lead, follow, parallel), Apple
+  Design (fluid physical motion), Gestures (release velocity, sheets),
+  Mobile Native (sticky hover, tap flash, `100vh`, input zoom, safe
+  areas).
+- **Reviewing:** Animation Performance, Break UI (worst-case data),
+  Review Animations (approve or block).
+- **Whole app:** Find Opportunities, Improve Animations, Remove
+  Animations.
+- **Other:** Animate Expo, Ask Sonner, Learn Taste (turns corrections
+  into rules in DESIGN.md).
+
+Repo: github.com/emilkowalski/skills (~59k stars). The repo README lists
+23 skills, and the site and repo lists don't fully match, so check the
+repo for what actually installs.
+
+**Install model:** `npx skills@latest add emilkowalski/skills`, or one
+skill with `--skill <name>`. It works in Claude Code, Codex, and Cursor.
+**Stack-rule class: trivial** (skill files only).
+
+**Licence:** the skills repo is **MIT** (© 2026 Emil Kowalski), so you
+may adapt it with credit. **Paywall:** the skills are free. The paid
+"AI for UI" course is a separate one-time purchase (enrollment closed,
+waitlist open) that bundles "28 UI skills", the Lapse animation-review
+tool, lessons, and a 244-term visual vocabulary. The site doesn't say
+which of those 28 skills are free. Don't pretend the course material is
+available, and don't scrape it.
+
+**What maps where:**
+
+| Skill | Entries |
+|---|---|
+| `animation-vocabulary` | the resolve step for motion: [[motion-ceremony]], [[ui-state-transitions]], [[layout-motion]] |
+| `animate`, `emil-design-eng`, Apple Design | [[fluid-native]], [[motion-ceremony]], [[interaction-feel]], [[squash-and-stretch]] |
+| `choreograph` | [[layout-motion]], [[scroll-choreography]], [[page-transitions]] |
+| Gestures, Animate Expo | [[fluid-native]], [[touch-gestures]], [[sheet-drawer]], [[continuous-controls]] |
+| Mobile Native | [[touch-gestures]], [[visible-accessibility]], [[app-shell]] |
+| Break UI | [[text-block-grammar]], [[table-design]] (overflow, empty states) |
+| Review / Improve / Remove / Find Opportunities, Animation Performance | iteration on [[motion-ceremony]] (budget), [[ui-state-transitions]] |
+| Ask Sonner | [[toast-notification]] |
+| `pick-ui-library` | step 4 of the protocol: compare its picks with this registry and the stack rule |
+| `prototype`, Learn Taste | the iteration loop; Learn Taste's DESIGN.md is a custom-wardrobe dial sheet |
+
+**Use as:** the motion review pass, alongside userinterface.wiki and
+the Motion Agent. When they disagree on a value, our
+[[motion-ceremony]] budget is the reference point. The designer makes
+the final call.
 
 ---
 
@@ -787,7 +1040,8 @@ treat their code as port-and-modernize material (verify against current
 three.js APIs), not vendorable. The broader asset is Awwwards itself as a
 **whole-site ceiling reference** — award-winning sites show complete craft
 ([[scene-staging]], [[scroll-choreography]], [[page-transitions]],
-[[typographic-voice]] working together), complementing mesh3d's
+[[typographic-voice]] working together; the register itself is
+[[award-site]]), complementing mesh3d's
 experiment-level focus; and its winner credits are another maker
 directory. Lower priority than the other sources here; reach for it when
 the request is "make the whole page feel award-grade" rather than "build

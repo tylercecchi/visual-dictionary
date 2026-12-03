@@ -4,6 +4,7 @@ title: Paper Ephemera
 summary: "tickets, passes, receipts, stamps; perforations and barcodes as furniture"
 category: wardrobe
 aliases: [ticket, ticket stub, boarding pass, event ticket ui, receipt, thermal receipt, postage stamp, stamp edge, luggage tag, hang tag, punch card, coupon, tear-off, perforated edge, perforation, wallet pass, paper objects, ephemera, rubber stamp, barcode furniture]
+jobs: [show a boarding pass at the gate, present a document to be scanned]
 media: [css, svg]
 ---
 
@@ -41,6 +42,7 @@ identity; the content just rides on it.
   `VOID`) — real data or clearly decorative, never fake-precise
 - **paper claim** — flat vector object vs [[material-texture]] paper
   (thermal gloss, kraft tag, stamp gum) with [[weathering-patina]] wear
+- **functional vs decorative** — a functional artifact carries the domain's real data and is used (a code someone scans, a number they quote, a form they hand over). List its fields before drawing it; if none is real, it's costume
 - **physicality** — tilt/lift on hover ([[hover-response]]), slot-in /
   swipe interactions ([[interaction-feel]]), stacking in a wallet
   ([[morphing]] pass-to-detail)

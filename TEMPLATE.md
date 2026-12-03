@@ -10,7 +10,9 @@ title: <Canonical Name>
 summary: "<one line, ≤ 90 chars; shown by resolve()/browse() and in INDEX.md>"
 category: light-and-depth | surface-and-material | distortion-and-lens | color-and-tone | pattern-and-texture | motion | behavior | foundations | components | editorial | wardrobe | layout
 aliases: [trend names, slang, adjacent terms people actually say — whole words match, so include plurals/variants people type]
+jobs: [what someone is trying to do, 3-6 words of real content each]   # optional; scored by resolve
 media: [css, svg, canvas, webgl]   # where it can be achieved
+compose: false   # optional — anti-wardrobes only; compose() refuses the entry
 ---
 
 # <Canonical Name>
@@ -37,6 +39,10 @@ it works, and when it's the right choice.>
 <Known libraries / reference implementations, with the caveat that the agent
 must verify currency. Include Shadertoy/reference URLs for shader techniques.
 Cross-cutting libraries go in LIBRARIES.md, not here.>
+
+## Blind spots   (optional — wardrobes and metaphors: what this register can't express)
+
+## Build notes   (optional — per-tool gotchas, each reproduced before it's recorded)
 
 ## Search queries
 

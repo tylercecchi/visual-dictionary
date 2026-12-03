@@ -4,7 +4,7 @@
  * Content ships inside the npm package; paths resolve from this file,
  * so `npx visual-dictionary-mcp` works from anywhere with zero clone.
  */
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -112,8 +112,12 @@ const server = new McpServer(
       "move to it', 'drag and drop feels broken', 'add slash commands', 'infinite scroll', 'show who else is " +
       "editing', 'voice mode', 'the AI should ask before deleting'). Plain UI-building ('build the settings " +
       "page') also applies: the foundation entries set the quality floor.\n\n" +
-      "HOW: (1) resolve(phrase), one call per axis for 'X but Y' briefs; on a CLOSE CALL present the candidates " +
-      "and let the designer pick. Vague visual critique: diagnose against the foundation entries " +
+      "HOW: (0) New screen or product: frame it first (who, moment, core value, stage, context of use; protocol() " +
+      "has the questions) and offer 2-3 directions when the brief has mood words but no structure or register. " +
+      "Skip for a small fix or a named effect. (1) resolve(phrase), one call per axis for 'X but Y' briefs; on a CLOSE CALL present the candidates " +
+      "and let the designer pick. 'Looks AI-made', generic, templated or slop: check generic-ai-look first, count " +
+      "the tells, ask which were intentional, and settle a direction before stripping anything; diagnose with " +
+      "it, never compose with it. Vague visual critique: diagnose against the foundation entries " +
       "(visual-hierarchy, spacing-density, text-block-grammar, color-roles, elevation, motion-ceremony); vague " +
       "behavior critique: against interaction-principles. (2) get_entry and read all of it: behavior entries " +
       "have 'When not to use' (check it first); layout/surface entries have a content contract (check it " +
@@ -137,7 +141,9 @@ server.registerTool(
       "top results are within 2 points — present those candidates to the designer " +
       "instead of picking. For structure x wardrobe briefs ('recipe card, but gothic'), " +
       "resolve each axis as its OWN query. Vague critique ('feels off', 'premium') " +
-      "routes to the foundation entries it should be diagnosed against.",
+      "routes to the foundation entries it should be diagnosed against. For a new screen, also query the JOB " +
+      "('see what is blocking what'), not only the solution you have in mind ('map with bottom sheet'). " +
+      "Flags a WEAK MATCH when only scattered words hit.",
     inputSchema: { query: z.string(), top: z.number().int().min(1).max(20).default(5) },
   },
   async ({ query, top }) => {
@@ -147,7 +153,13 @@ server.registerTool(
         "No direct match. If this is a vague critique ('feels off'), diagnose via the foundation entries: visual-hierarchy, spacing-density, text-block-grammar, color-roles, elevation, motion-ceremony. Otherwise browse() by category."
       );
     const lines = r.map((x) => `${x.name}  (score ${x.score}, ${x.category}) — ${x.summary || x.title}\n    matched: ${x.matched.join(", ") || "—"}`);
-    const tail = closeCall(r)
+    const weak = r[0].confidence === "weak";
+    // Opt-in only: queries can carry private project details.
+    if (weak && process.env.VISUAL_DICTIONARY_GAP_LOG)
+      try { appendFileSync(process.env.VISUAL_DICTIONARY_GAP_LOG, JSON.stringify({ at: new Date().toISOString(), query, top: r[0].name }) + "\n"); } catch {}
+    const tail = weak
+      ? "\n\nWEAK MATCH — only scattered words matched, whatever the score: possibly a dictionary gap. Rephrase as the job or as the look, browse(), or present directions to the designer. Do not treat the top result as the answer."
+      : closeCall(r)
       ? "\n\nCLOSE CALL — present the top candidates to the designer with a one-line distinction each (judgment split); do not pick silently."
       : "\n\nClear winner. Fetch with get_entry(name); check libraries_for(name) before hand-building.";
     return text(lines.join("\n") + tail);
@@ -211,7 +223,7 @@ server.registerTool(
       "no named register fits — the normal case for original work). Returns the " +
       "structure's content contract and collapse behavior, every wardrobe entry's " +
       "dials, the known structural-pressure tensions for named wardrobes, and the " +
-      "foundation dial-sheet checklist for custom ones.",
+      "foundation dial-sheet checklist for custom ones. Refuses anti-wardrobes (generic-ai-look), which are for diagnosis only.",
     inputSchema: { structure: z.string(), wardrobe: z.string() },
   },
   async ({ structure, wardrobe }) => {
@@ -227,6 +239,12 @@ server.registerTool(
 
     const names = wardrobe.split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
     const ws = names.map((n) => [n, byName(n)]);
+    const banned = ws.map(([, e]) => e).filter((e) => e && !e.composable);
+    if (banned.length)
+      return text(
+        `Refused: ${banned.map((e) => `'${e.name}'`).join(", ")} is an anti-wardrobe: diagnose with it, never compose with it. ` +
+          "Read its tells and diagnosis procedure with get_entry(), settle a direction with the designer, then compose() with a real wardrobe or a custom list of entries."
+      );
     const missing = ws.filter(([, e]) => !e).map(([n]) => n);
     if (missing.length) out.push(`\nUnknown wardrobe entries: ${missing.join(", ")} (use resolve()).`);
     const found = ws.filter(([, e]) => e).map(([, e]) => e);

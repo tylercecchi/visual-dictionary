@@ -5,7 +5,7 @@ description: Design-quality reference for UX and UI design: how product interfac
 
 # Visual Attribute Dictionary
 
-A ~236-entry dictionary of visual attributes **and interaction
+A ~246-entry dictionary of visual attributes **and interaction
 behaviors** (github.com/tylercecchi/visual-dictionary). It maps described
 looks and behaviors → canonical terms → tunable dials → implementation
 techniques → registered libraries and knowledge sources, each with its
@@ -53,11 +53,27 @@ can carry an undo window or drag-and-drop.
 
 ## Protocol
 
-1. **Resolve the term.** `resolve(phrase)`, or grep `entries/` for the
+0. **Frame the moment** (new screens and products only; skip for fixes and
+   named effects): who and in what moment, core value, the stage (what must
+   be understood or decided now), context of use, and what the domain's
+   own tools agree on. If the brief has mood words but no structure or
+   register, offer 2-3 directions (structure × wardrobe × signature idea).
+   Check the idea amplifies the core value, where its metaphor stops, and
+   that the demo scenario is typical. Questions, not rules; `protocol()`
+   has them in full.
+1. **Resolve the term.** Query the job ("see what's blocking what") as
+   well as the look, and treat a **weak match** as a likely gap.
+   `resolve(phrase)`, or grep `entries/` for the
    user's words: entries list aliases and perceptual cues the way
    non-experts describe things. Resolve each axis of a structure ×
    wardrobe brief as its own query. When resolve flags a **close call**,
    present the top candidates instead of picking.
+
+   **"Looks AI-made", generic, templated, or slop**: check
+   `generic-ai-look` first. Count the tells, ask which were intentional
+   (several are real wardrobes), and settle a direction with the designer
+   before stripping anything. It is an anti-wardrobe: diagnose with it,
+   never compose with it.
 
    **Vague visual critique** ("feels off", "too busy", "looks cheap"):
    diagnose instead of grepping. Audit the actual UI against the
@@ -92,7 +108,7 @@ can carry an undo window or drag-and-drop.
      the tension table says which structures it fights.
 3. **Inventory the stack, then pick the medium.** Read package.json and
    the build setup first. Take the cheapest technique that achieves it
-   *within what's installed* (framer-motion present → springs, not
+   *within what's installed* (cheapest to run, not to author) (framer-motion present → springs, not
    GSAP; no three.js → the CSS/SVG technique). Platform-native wins ties.
 4. **Check implementations and their Terms.** `libraries_for(entry)`
    returns the registry rows that cover the entry, each with the source's

@@ -1,6 +1,6 @@
 # Layout Matrix
 
-Any layout is a coordinate across seven variables. For layout requests:
+Any layout is a coordinate across eight variables. For layout requests:
 resolve the coordinate first (from the named archetype, or from content
 intent), check the tension table, then read the matching entry in
 `entries/`. Layout entries carry three extra sections: an ASCII diagram, a
@@ -9,7 +9,7 @@ intent), check the tension table, then read the matching entry in
 (card, modal, sheet, popover, toast…) are `components` entries; their
 four-variable surface contracts live in this file, below.
 
-## The seven variables
+## The eight variables
 
 1. **Flow** — the primary direction content runs
    `vertical` (scroll narrative) · `horizontal` (panes, filmstrip) · `2d` (field)
@@ -40,35 +40,44 @@ four-variable surface contracts live in this file, below.
 7. **Density** — `airy` · `comfortable` · `dense` (continuous; this is
    [[spacing-density]]'s register imported)
 
+8. **Concurrency** — regions on screen at once that the user reads or works
+   in (not app bars): `1` · `2–3` · `4+`. It separates "dense because
+   packed" from "dense because everything is open". Calibration: two calm
+   reference tools (an agent studio, an AI music workspace) each showed
+   about four regions and still read as airy, because each did one job and
+   switched contents by tabs or selection. Count is a prompt to ask, not a limit.
+
 ## Archetype coordinates
 
-| Entry | Flow | Placement | Overlap | Hierarchy | Reading | Panes |
-|---|---|---|---|---|---|---|
-| [[app-shell]] | — | grid | tiled | — | — | framed (wraps another coordinate) |
-| [[bento-grid]] | 2d | grid | tiled | tiered | scannable | single |
-| [[masonry]] | 2d | flow | tiled | egalitarian | browse | single |
-| [[dashboard-tiles]] | 2d | grid | tiled/touching | tiered | scannable | framed |
-| [[split-screen]] | horizontal | grid | tiled | hero or 50/50 | linear | single |
-| [[magazine-spread]] | 2d | grid | layered | hero | linear | single |
-| [[centered-stack]] | vertical | grid | tiled | tiered | linear | single |
-| [[alternating-rows]] | vertical | grid | tiled | egalitarian | linear | single |
-| [[timeline-feed]] | vertical | flow | tiled | egalitarian | linear | single |
-| [[carousel-filmstrip]] | horizontal | flow | tiled | egalitarian | linear/browse | single |
-| [[collage-scatter]] | 2d | scattered | layered | hero or browse-field | browse | single |
-| [[radial-orbital]] | 2d | radial | tiled/layered | hero (center wins) | scannable | single |
-| [[spatial-canvas]] | 2d | semantic | layered | egalitarian | browse | framed |
-| [[type-composition]] | 2d | anchored/scattered | layered | hero | linear-entry | single |
-| [[board-kanban]] | horizontal×vertical | grid + semantic (column=status) | tiled | egalitarian | scannable | single/framed |
-| [[calendar-timegrid]] | 2d | semantic (position=time) | tiled/layered | egalitarian | scannable | single/framed |
-| [[comparison-columns]] | horizontal | grid | tiled | hero (recommended) | scannable | single |
-| [[focus-page]] | vertical (one card) | grid | tiled | hero (the task) | linear | single (chrome removed) |
-| [[conversation-layout]] | vertical | flow | tiled | egalitarian | linear | single (framed host) |
-| [[stories-format]] | full-viewport sequential | flow | layered chrome | egalitarian | linear-with-skipping | single (immersive) |
-| [[faceted-browse]] | framed rail + field | grid | tiled | egalitarian | scannable-browse | framed |
-| [[product-detail]] | horizontal top, vertical tail | grid | tiled | hero (the decision) | linear-then-scannable | single |
-| [[profile-header]] | vertical, layered band | grid + layered | layered (avatar overlap) | hero (identity) | scannable | single |
-| [[map-list-sync]] | framed list + map | grid + semantic (position=geography) | tiled | egalitarian | scannable-browse | framed |
-| [[comics-panels]] | 2d rows | grid (narratively broken) | tiled-to-layered | egalitarian + splash heroes | linear (strictest) | single |
+| Entry | Flow | Placement | Overlap | Hierarchy | Reading | Panes | Concurrency |
+|---|---|---|---|---|---|---|---|
+| [[app-shell]] | — | grid | tiled | — | — | framed (wraps another coordinate) | 2–3 default; set it |
+| [[bento-grid]] | 2d | grid | tiled | tiered | scannable | single | 1 |
+| [[masonry]] | 2d | flow | tiled | egalitarian | browse | single | 1 |
+| [[dashboard-tiles]] | 2d | grid | tiled/touching | tiered | scannable | framed | 4+ |
+| [[split-screen]] | horizontal | grid | tiled | hero or 50/50 | linear | single | 2–3 |
+| [[magazine-spread]] | 2d | grid | layered | hero | linear | single | 1 |
+| [[centered-stack]] | vertical | grid | tiled | tiered | linear | single | 1 |
+| [[alternating-rows]] | vertical | grid | tiled | egalitarian | linear | single | 1 |
+| [[timeline-feed]] | vertical | flow | tiled | egalitarian | linear | single | 1 |
+| [[carousel-filmstrip]] | horizontal | flow | tiled | egalitarian | linear/browse | single | 1 |
+| [[collage-scatter]] | 2d | scattered | layered | hero or browse-field | browse | single | 1 |
+| [[radial-orbital]] | 2d | radial | tiled/layered | hero (center wins) | scannable | single | 1 |
+| [[spatial-canvas]] | 2d | semantic | layered | egalitarian | browse | framed | 2–3 |
+| [[type-composition]] | 2d | anchored/scattered | layered | hero | linear-entry | single | 1 |
+| [[board-kanban]] | horizontal×vertical | grid + semantic (column=status) | tiled | egalitarian | scannable | single/framed | 1 |
+| [[calendar-timegrid]] | 2d | semantic (position=time) | tiled/layered | egalitarian | scannable | single/framed | 1 |
+| [[comparison-columns]] | horizontal | grid | tiled | hero (recommended) | scannable | single | 1 |
+| [[focus-page]] | vertical (one card) | grid | tiled | hero (the task) | linear | single (chrome removed) | 1 |
+| [[conversation-layout]] | vertical | flow | tiled | egalitarian | linear | single (framed host) | 1 (host adds more) |
+| [[stories-format]] | full-viewport sequential | flow | layered chrome | egalitarian | linear-with-skipping | single (immersive) | 1 |
+| [[faceted-browse]] | framed rail + field | grid | tiled | egalitarian | scannable-browse | framed | 2–3 |
+| [[product-detail]] | horizontal top, vertical tail | grid | tiled | hero (the decision) | linear-then-scannable | single | 1 |
+| [[profile-header]] | vertical, layered band | grid + layered | layered (avatar overlap) | hero (identity) | scannable | single | 1 |
+| [[map-list-sync]] | framed list + map | grid + semantic (position=geography) | tiled | egalitarian | scannable-browse | framed | 2–3 |
+| [[comics-panels]] | 2d rows | grid (narratively broken) | tiled-to-layered | egalitarian + splash heroes | linear (strictest) | single | 1 |
+| [[workspace-modes]] | — | grid | tiled | hero (the stage) | — | framed (wraps other coordinates) | 2–3, up to 4 |
+| [[process-graph]] | horizontal | semantic (position=dependency) | tiled | hero (active task) | linear | framed host | 1 |
 
 Coordinates that match no named archetype are still valid layouts — derive
 from content intent and build from the nearest entry's techniques.
@@ -119,12 +128,14 @@ toast-storms are contract violations, not designs).
   grid. If content has a hero, the placement must give it area or position.
 - `egalitarian` hierarchy + wildly mixed cell sizes — the inverse lie: size
   implies rank the content doesn't have.
-- `framed` panes + `airy` density — chrome overhead without content to
-  justify it; framed shells earn their pixels with density.
+- `framed` panes + `airy` density — dishonest when panes stand open and
+  mostly empty. Fine when few regions are visible, each does one job, and
+  the rest sit behind modes or a selection-driven slot ([[workspace-modes]]).
 - `scattered` placement without [[visual-composition]] balance — not a
   layout, a mess. Scatter always needs the weight-balance system active.
 - `semantic` placement + imposed reading order — canvas position already
-  means something; forcing sequence contradicts it.
+  means something; forcing sequence contradicts it (unless sequence is
+  the meaning: [[process-graph]]).
 - `layered` overlap + `dense` — overlap needs breathing room to read as
   intentional; dense layering reads as broken rendering.
 
@@ -165,7 +176,10 @@ bending either pick. Absent from this table = no known pressure.
 ## Couplings (not illegal, just linked)
 
 - `radial` implies `hero` — the center always wins.
-- `semantic` implies `browse` reading and usually `framed` (canvas tools).
+- `semantic` implies `browse` reading and usually `framed` (canvas tools),
+  except where position encodes order ([[process-graph]] reads linearly).
+- `hero` defaults to the protocol's *stage*: what must be understood or
+  decided now. That may be a process or a next step, not the artifact.
 - `broken grid` (see [[grid-systems]]) is NOT `scattered` — the grid stays
   the placement system, violated for tension. "More organic" usually means
   moving to `scattered`+balance, not loosening the grid; name which one is
